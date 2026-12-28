@@ -62,12 +62,13 @@ seu$patient <- factor(seu$patient, levels = c("Jiang1", "Jiang2", "Jiang3"))
 
 ## tissue_type
 seu$tissue_type <- "T"
-seu$tissue_type[seu$orig.ident == "GSM5004183"] <- "NT"
+seu$tissue_type[seu$orig.ident == "GSM5004183"] <- "N"
 
 ## Lauren
 seu$Lauren <- "Intestinal"
 seu$Lauren <- factor(seu$Lauren, levels = c("Intestinal", "Diffuse"))
-
+seu$sample <- seu$orig.ident
+seu$gsm <- seu$orig.ident
 seu@meta.data <- mutate_if(seu@meta.data, is.character, as.factor)
 str(seu@meta.data)
 
